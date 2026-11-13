@@ -4,6 +4,13 @@ return {
         priority = 1000,
         opts = {
             style = "night",
+            -- on_colors = function(colors)
+            --     colors["@variable"] = colors.blue0;
+            -- end,
+            on_highlights = function(highlights, colors)
+                highlights["@variable"].fg = colors.teal
+                highlights["@lsp.type.variable"].fg = colors.teal
+            end,
         }
     },
     {
@@ -47,6 +54,7 @@ return {
         }},
         {
             "sphamba/smear-cursor.nvim",
+            cond = not(vim.g.neovide) and false,
             opts = {},
         },
         {

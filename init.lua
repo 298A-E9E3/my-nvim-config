@@ -44,10 +44,11 @@ vim.cmd("set expandtab")
 vim.opt.number = true;
 vim.opt.relativenumber = true;
 
+
 -- Open tree on startup if nvim wasn't opened with a file
 local fileArg = next(vim.fn.argv())
 if fileArg == nil or vim.uv.fs_stat(fileArg) then
-    vim.cmd("Neotree")
+    vim.cmd("Neotree position=current")
 end
 
 vim.diagnostic.config({

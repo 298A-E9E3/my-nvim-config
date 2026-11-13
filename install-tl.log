@@ -1,0 +1,2 @@
+TeX Live installer invocation: /data/data/com.termux/files/usr/opt/texlive/install-tl/install-tl -custom-bin /data/data/com.termux/files/usr/bin/texlive -init-from-profile /data/data/com.termux/files/usr/opt/texlive/termux.profile 
+Trying to verify cryptographic signatures!

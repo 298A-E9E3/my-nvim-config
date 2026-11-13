@@ -131,7 +131,6 @@ return {
 
             vim.lsp.config('vtsls', {
                 capabilities = capabilities,
-                filetypes = {"html", "jinja2", "javascript"},
             })
 
             vim.lsp.enable('vtsls')
@@ -142,6 +141,32 @@ return {
             })
 
             vim.lsp.enable('clangd')
+
+            vim.lsp.config('texlab', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('texlab')
+
+
+            vim.lsp.config('ty', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('ty')
+
+
+            vim.lsp.config('css_variables', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('css_variables')
+
+            vim.lsp.config('cssls', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('cssls')
             -- vim.lsp.config('lua_ls', {capabilities = capabilities} 
             -- {
             --     on_init = function(client)
@@ -200,7 +225,8 @@ return {
             },
             {
                 'dense-analysis/ale',
-                enabled = true,
+                -- enabled = true,
+                cond = false,
                 config = function()
                     -- Configuration goes here.
                     local g = vim.g
@@ -250,4 +276,14 @@ return {
                     },
                 },
             },
+            {
+                "lervag/vimtex",
+                lazy = false,     -- we don't want to lazy load VimTeX
+                tag = "v2.17", -- uncomment to pin to a specific release
+                init = function()
+                    -- VimTeX configuration goes here, e.g.
+                    vim.g.vimtex_view_method = "zathura"
+                    vim.g.vimtex_compiler_method = 'tectonic'
+                end
+            }
         }

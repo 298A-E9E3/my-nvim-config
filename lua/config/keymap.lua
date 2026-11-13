@@ -53,3 +53,6 @@ keymap.set("n", "<leader>irn", "\"+", { desc = "Insert Register Null" })
 -- Open Ccc picker
 keymap.set("n", "<leader><C-p>", "<cmd>CccPick<CR>", { desc = "Open Ccc Picker" })
 
+-- Rename symbol
+vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, { desc = 'LSP: Rename Symbol' })
+

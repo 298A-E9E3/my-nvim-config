@@ -198,6 +198,7 @@ return {
             
             vim.lsp.config('jdtls', {
                 capabilities = capabilities,
+                root_markers = {".jroot"}
             })
 
             vim.lsp.enable('jdtls')
@@ -257,6 +258,8 @@ return {
 
                                             end
                                         },
+
+                                        {'mfussenegger/nvim-jdtls'},
             {
                 'dense-analysis/ale',
                 -- enabled = true,

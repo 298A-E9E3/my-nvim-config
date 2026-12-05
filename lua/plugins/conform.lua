@@ -6,7 +6,8 @@ return {
                 javascript = {"prettierd"},
                 typescript = {"prettierd"},
                 css = {"prettierd"},
-                html = {"prettierd"}
+                html = {"prettierd"},
+                lua = {"stylua"}
             }
         },
         config = function ()

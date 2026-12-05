@@ -6,6 +6,7 @@ return {
     {'hrsh7th/cmp-cmdline', module=true},
     {'hrsh7th/cmp-calc', module=true},
     {'onsails/lspkind.nvim'},
+    {'hrsh7th/cmp-nvim-lsp-signature-help'},
 
 
 
@@ -50,12 +51,33 @@ return {
                     ['<C-b>'] = cmp.mapping.scroll_docs(-4),
                     ['<C-f>'] = cmp.mapping.scroll_docs(4),
                     ['<C-Space>'] = cmp.mapping.complete(),
+                    ["<C-k>"] = cmp.mapping({
+                        i = function()
+                            if cmp.visible() then
+                                require("notify")("visible")
+                                cmp.abort()
+                            else
+                                require("notify")("not visible")
+                                cmp.complete()
+                            end
+                        end,
+                        c = function()
+                            if cmp.visible() then
+                                require("notify")("visible")
+                                cmp.close()
+                            else
+                                require("notify")("not visible")
+                                cmp.complete()
+                            end
+                        end,
+                    }),
                     ['<C-e>'] = cmp.mapping.abort(),
                     ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
 
                 }),
                 sources = cmp.config.sources({
                     { name = 'nvim_lsp' },
+                    { name = 'nvim_lsp_signature_help' },
                     { name = 'ale' },
                     { name = 'calc' },
                     { name = 'lazydev', group_index = 0 }
@@ -192,135 +214,98 @@ return {
                 filetypes = { 'bash', 'sh' },
                 capabilities = capabilities
             })
-            
+
             vim.lsp.enable('bashls')
 
-            
+
             vim.lsp.config('jdtls', {
                 capabilities = capabilities,
                 root_markers = {".jroot"}
             })
 
             vim.lsp.enable('jdtls')
-            -- vim.lsp.config('lua_ls', {capabilities = capabilities} 
-            -- {
-                --     on_init = function(client)
-                    --         if client.workspace_folders then
-                    --             local path = client.workspace_folders[1].name
-                    --             if
-                    --                 path ~= vim.fn.stdpath('config')
-                    --                 and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc'))
-                    --                 then
-                    --                     return
-                    --                 end
-                    --             end
-                    --
-                    --             client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
-                        --                 runtime = {
-                            --                     -- Tell the language server which version of Lua you're using (most
-                            --                     -- likely LuaJIT in the case of Neovim)
-                            --                     version = 'LuaJIT',
-                            --                     -- Tell the language server how to find Lua modules same way as Neovim
-                            --                     -- (see `:h lua-module-load`)
-                            --                     path = {
-                                --                         'lua/?.lua',
-                                --                         'lua/?/init.lua',
-                                --                     },
-                                --
-                                --                 },
-                                --                 -- Make the server aware of Neovim runtime files
-                                --                 workspace = {
-                                    --                     checkThirdParty = false,
-                                    --                     library = {
-                                        --                         vim.env.VIMRUNTIME,
-                                        --                         -- For LSP Settings Type Annotations: https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations
-                                        --                         vim.api.nvim_get_runtime_file("lua/lspconfig", false)[1],
-                                        --                     },
-                                        --                     -- Or pull in all of 'runtimepath'.
-                                        --                     -- NOTE: this is a lot slower and will cause issues when working on
-                                        --                     -- your own configuration.
-                                        --                     -- See https://github.com/neovim/nvim-lspconfig/issues/3189
-                                        --                     -- library = vim.api.nvim_get_runtime_file('', true),
-                                        --                 },
-                                        --             })
-                                        --         end,
-                                        --         settings = {
-                                            --             Lua = {},
-                                            --         },
-                                            --     }
-                                            -- )
 
-                                            -- vim.lsp.config('lua_ls', {
-                                                --     capabilities = capabilities,
-                                                -- })
-
-                                                -- vim.lsp.enable('lua_ls')
-
-                                            end
-                                        },
-
-                                        {'mfussenegger/nvim-jdtls'},
-            {
-                'dense-analysis/ale',
-                -- enabled = true,
-                cond = false,
-                config = function()
-                    -- Configuration goes here.
-                    local g = vim.g
-
-                    g.ale_ruby_rubocop_auto_correct_all = 1
-
-                    g.ale_linters = {
-                        --ruby = {'rubocop=', 'ruby'},
-                        -- lua = {'lua_language_server'},
-                        python = {'ty'},
-                        -- javascript = {'quick_lint_js'}
-
-                    }
-
-                    g.ale_completion_enabled = 1
-
-                end
+        end
+    },
+    {
+        "ray-x/lsp_signature.nvim",
+        cond=true,
+        event = "InsertEnter",
+        opts = {
+            bind = true,
+            handler_opts = {
+                border = "rounded"
             },
-            {
-                "folke/lazydev.nvim",
-                enabled = true,
-                ft = "lua", -- only load on lua files
-                opts = {
-                    library = {
-                        -- See the configuration section for more details
-                        -- Load luvit types when the `vim.uv` word is found
-                        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
-                    },
-                },
-            },
-            {
-                "mason-org/mason.nvim",
-                opts = {
-                    registries = {
-                        "github:mason-org/mason-registry"
-                    }
-                }
+            select_signature_key = "tab",
+            floating_window_above_cur_line = true,
+            zindex = 10
+        },
+        -- or use config
+        -- config = function(_, opts) require'lsp_signature'.setup({you options}) end
+    },
 
+    {'mfussenegger/nvim-jdtls'},
+    {
+        'dense-analysis/ale',
+        -- enabled = true,
+        cond = false,
+        config = function()
+            -- Configuration goes here.
+            local g = vim.g
+
+            g.ale_ruby_rubocop_auto_correct_all = 1
+
+            g.ale_linters = {
+                --ruby = {'rubocop=', 'ruby'},
+                -- lua = {'lua_language_server'},
+                python = {'ty'},
+                -- javascript = {'quick_lint_js'}
+
+            }
+
+            g.ale_completion_enabled = 1
+
+        end
+    },
+    {
+        "folke/lazydev.nvim",
+        enabled = true,
+        ft = "lua", -- only load on lua files
+        opts = {
+            library = {
+                -- See the configuration section for more details
+                -- Load luvit types when the `vim.uv` word is found
+                { path = "${3rd}/luv/library", words = { "vim%.uv" } },
             },
-            {
-                "mason-org/mason-lspconfig.nvim",
-                opts = {
-                    ensure_installed = {
-                        "html",
-                        "vtsls",
-                        -- ty is not included because it needs compilation on ARM devices
-                    },
-                },
-            },
-            {
-                "lervag/vimtex",
-                lazy = false,     -- we don't want to lazy load VimTeX
-                tag = "v2.17", -- uncomment to pin to a specific release
-                init = function()
-                    -- VimTeX configuration goes here, e.g.
-                    vim.g.vimtex_view_method = "zathura"
-                    vim.g.vimtex_compiler_method = 'tectonic'
-                end
+        },
+    },
+    {
+        "mason-org/mason.nvim",
+        opts = {
+            registries = {
+                "github:mason-org/mason-registry"
             }
         }
+
+    },
+    {
+        "mason-org/mason-lspconfig.nvim",
+        opts = {
+            ensure_installed = {
+                "html",
+                "vtsls",
+                -- ty is not included because it needs compilation on ARM devices
+            },
+        },
+    },
+    {
+        "lervag/vimtex",
+        lazy = false,     -- we don't want to lazy load VimTeX
+        tag = "v2.17", -- uncomment to pin to a specific release
+        init = function()
+            -- VimTeX configuration goes here, e.g.
+            vim.g.vimtex_view_method = "zathura"
+            vim.g.vimtex_compiler_method = 'tectonic'
+        end
+    }
+}

@@ -39,6 +39,7 @@ vim.cmd.colorscheme "tokyonight"
 vim.cmd("set tabstop=4")
 vim.cmd("set shiftwidth=4")
 vim.cmd("set expandtab")
+vim.cmd("set wrap linebreak")
 
 -- Enable Line Numbers
 vim.opt.number = true;

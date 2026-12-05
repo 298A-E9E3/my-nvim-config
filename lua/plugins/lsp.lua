@@ -54,19 +54,19 @@ return {
                     ["<C-k>"] = cmp.mapping({
                         i = function()
                             if cmp.visible() then
-                                require("notify")("visible")
+                                -- require("notify")("visible")
                                 cmp.abort()
                             else
-                                require("notify")("not visible")
+                                -- require("notify")("not visible")
                                 cmp.complete()
                             end
                         end,
                         c = function()
                             if cmp.visible() then
-                                require("notify")("visible")
+                                -- require("notify")("visible")
                                 cmp.close()
                             else
-                                require("notify")("not visible")
+                                -- require("notify")("not visible")
                                 cmp.complete()
                             end
                         end,

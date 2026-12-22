@@ -226,6 +226,11 @@ return {
 
             vim.lsp.enable('bashls')
 
+            vim.lsp.config('slang_server', {
+                capabilities = capabilities,
+            })
+
+            vim.lsp.enable('slang_server')
             end
         },
         {

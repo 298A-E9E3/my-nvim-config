@@ -2,7 +2,7 @@
 vim.filetype.add({
     extension = {
         jinja2 = "htmldjango",
-        j2 = "htmldjango",
+        j2     = "htmldjango",
     }
 })
 
@@ -11,7 +11,7 @@ require("config.autopair")
 require("config.keymap")
 -- nvim-tree
 -- disable netrw at the very start of your init.lua
-vim.g.loaded_netrw = 1
+vim.g.loaded_netrw       = 1
 vim.g.loaded_netrwPlugin = 1
 
 
@@ -42,7 +42,7 @@ vim.cmd("set expandtab")
 vim.cmd("set wrap linebreak")
 
 -- Enable Line Numbers
-vim.opt.number = true;
+vim.opt.number         = true;
 vim.opt.relativenumber = true;
 
 
